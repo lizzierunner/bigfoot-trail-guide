@@ -1,0 +1,2036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bigfoot Trail Guide</title>
+    <style>
+        /* CSS Variables for Design System */
+        :root {
+            --font-size: 16px;
+            --background: #ffffff;
+            --foreground: rgb(37, 37, 37);
+            --card: #ffffff;
+            --card-foreground: rgb(37, 37, 37);
+            --primary: #030213;
+            --primary-foreground: #ffffff;
+            --secondary: rgb(242, 242, 247);
+            --secondary-foreground: #030213;
+            --muted: #ececf0;
+            --muted-foreground: #717182;
+            --accent: #e9ebef;
+            --accent-foreground: #030213;
+            --destructive: #d4183d;
+            --destructive-foreground: #ffffff;
+            --border: rgba(0, 0, 0, 0.1);
+            --radius: 0.625rem;
+            --green-50: rgb(240, 253, 244);
+            --green-100: rgb(220, 252, 231);
+            --green-600: rgb(22, 163, 74);
+            --green-700: rgb(21, 128, 61);
+            --blue-50: rgb(239, 246, 255);
+            --blue-100: rgb(219, 234, 254);
+            --blue-600: rgb(37, 99, 235);
+            --orange-100: rgb(254, 215, 170);
+            --orange-400: rgb(251, 146, 60);
+            --orange-500: rgb(249, 115, 22);
+            --gray-50: rgb(249, 250, 251);
+            --gray-100: rgb(243, 244, 246);
+            --gray-200: rgb(229, 231, 235);
+            --gray-300: rgb(209, 213, 219);
+            --gray-400: rgb(156, 163, 175);
+            --gray-500: rgb(107, 114, 128);
+            --gray-600: rgb(75, 85, 99);
+            --gray-700: rgb(55, 65, 81);
+            --gray-800: rgb(31, 41, 55);
+            --gray-900: rgb(17, 24, 39);
+        }
+
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: var(--font-size);
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.5;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        h4 {
+            font-size: 1rem;
+            font-weight: 500;
+            line-height: 1.5;
+        }
+
+        p {
+            font-size: 1rem;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        /* Utility Classes */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .grid {
+            display: grid;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .relative {
+            position: relative;
+        }
+
+        .absolute {
+            position: absolute;
+        }
+
+        .fixed {
+            position: fixed;
+        }
+
+        .sticky {
+            position: sticky;
+        }
+
+        .inset-0 {
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+        }
+
+        .z-10 {
+            z-index: 10;
+        }
+
+        .z-50 {
+            z-index: 50;
+        }
+
+        .w-full {
+            width: 100%;
+        }
+
+        .h-full {
+            height: 100%;
+        }
+
+        .min-h-screen {
+            min-height: 100vh;
+        }
+
+        .h-screen {
+            height: 100vh;
+        }
+
+        .object-cover {
+            object-fit: cover;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-white {
+            color: white;
+        }
+
+        .bg-white {
+            background-color: white;
+        }
+
+        .bg-black {
+            background-color: black;
+        }
+
+        .opacity-90 {
+            opacity: 0.9;
+        }
+
+        .transition-colors {
+            transition: color 0.15s ease-in-out;
+        }
+
+        .transition-all {
+            transition: all 0.15s ease-in-out;
+        }
+
+        .hover\:text-primary:hover {
+            color: var(--primary);
+        }
+
+        .hover\:bg-gray-100:hover {
+            background-color: var(--gray-100);
+        }
+
+        .hover\:bg-white:hover {
+            background-color: white;
+        }
+
+        .hover\:text-black:hover {
+            color: black;
+        }
+
+        .hover\:shadow-lg:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Animation */
+        @keyframes bounce {
+            0%, 20%, 53%, 80%, 100% {
+                transform: translate3d(0,0,0);
+            }
+            40%, 43% {
+                transform: translate3d(0, -30px, 0);
+            }
+            70% {
+                transform: translate3d(0, -15px, 0);
+            }
+            90% {
+                transform: translate3d(0, -4px, 0);
+            }
+        }
+
+        .animate-bounce {
+            animation: bounce 1s infinite;
+        }
+
+        /* Component Styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+            border-radius: var(--radius);
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.15s ease-in-out;
+            cursor: pointer;
+            border: none;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            height: 2.25rem;
+        }
+
+        .btn:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(var(--primary), 0.2);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+        }
+
+        .btn-primary:hover {
+            background-color: rgba(3, 2, 19, 0.9);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border);
+            background-color: var(--background);
+            color: var(--foreground);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent);
+            color: var(--accent-foreground);
+        }
+
+        .btn-ghost {
+            background-color: transparent;
+            color: var(--foreground);
+        }
+
+        .btn-ghost:hover {
+            background-color: var(--accent);
+            color: var(--accent-foreground);
+        }
+
+        .btn-lg {
+            height: 2.5rem;
+            padding: 0.5rem 1.5rem;
+        }
+
+        .btn-icon {
+            width: 2.25rem;
+            height: 2.25rem;
+            padding: 0;
+        }
+
+        .card {
+            background-color: var(--card);
+            color: var(--card-foreground);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            border-radius: calc(var(--radius) - 2px);
+            padding: 0.125rem 0.625rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+
+        .badge-primary {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+        }
+
+        .badge-secondary {
+            background-color: var(--secondary);
+            color: var(--secondary-foreground);
+        }
+
+        .badge-success {
+            background-color: var(--green-600);
+            color: white;
+        }
+
+        .badge-warning {
+            background-color: var(--orange-500);
+            color: white;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: var(--radius);
+            border: 1px solid;
+            margin-bottom: 1.5rem;
+        }
+
+        .alert-warning {
+            background-color: var(--orange-100);
+            border-color: var(--orange-400);
+            color: var(--orange-500);
+        }
+
+        /* Header Styles */
+        .header {
+            background-color: var(--background);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 4rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 2rem;
+            height: 2rem;
+            background-color: var(--primary);
+            border-radius: 0.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-foreground);
+            font-size: 1.25rem;
+        }
+
+        .nav {
+            display: none;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            text-decoration: none;
+            color: var(--foreground);
+            transition: color 0.15s ease-in-out;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-icon {
+            width: 1rem;
+            height: 1rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: white;
+            max-width: 64rem;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.025em;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 32rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-arrow {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.125rem;
+            color: var(--muted-foreground);
+            margin-bottom: 3rem;
+            max-width: 48rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        /* Trail Cards */
+        .trail-card {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: box-shadow 0.15s ease-in-out;
+        }
+
+        .trail-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .trail-image {
+            width: 100%;
+            height: 12rem;
+            object-fit: cover;
+        }
+
+        .trail-content {
+            padding: 1.5rem;
+        }
+
+        .trail-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .trail-meta {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .trail-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .trail-stat {
+            text-align: center;
+        }
+
+        .trail-stat-label {
+            font-size: 0.75rem;
+            color: var(--muted-foreground);
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+
+        .trail-stat-value {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        /* Safety Section */
+        .safety-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .safety-tip {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+        }
+
+        .safety-tip-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .safety-icon {
+            width: 2rem;
+            height: 2rem;
+            background-color: var(--blue-100);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blue-600);
+        }
+
+        /* Sightings Section */
+        .sighting-card {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .sighting-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .sighting-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .sighting-icon {
+            width: 2rem;
+            height: 2rem;
+            background-color: var(--blue-100);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blue-600);
+        }
+
+        .sighting-badges {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* Videos Section */
+        .videos-section {
+            background-color: var(--gray-900);
+            color: white;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .video-card {
+            background-color: var(--gray-800);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: transform 0.15s ease-in-out;
+        }
+
+        .video-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .video-thumbnail {
+            position: relative;
+            width: 100%;
+            height: 12rem;
+            background-color: var(--gray-700);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-play-btn {
+            width: 3rem;
+            height: 3rem;
+            background-color: #ef4444;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.15s ease-in-out;
+        }
+
+        .video-play-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .video-duration {
+            position: absolute;
+            bottom: 0.5rem;
+            right: 0.5rem;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 0.125rem 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 0.75rem;
+        }
+
+        .video-content {
+            padding: 1rem;
+        }
+
+        .video-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .video-meta {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.875rem;
+            color: var(--gray-400);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Community Section */
+        .community-section {
+            background: linear-gradient(to bottom right, var(--green-50), var(--blue-50));
+        }
+
+        .community-hero {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+
+        .community-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .community-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .community-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            padding-top: 1.5rem;
+        }
+
+        .community-stat {
+            text-align: center;
+        }
+
+        .community-stat-value {
+            font-size: 1.5rem;
+            color: var(--green-600);
+            margin-bottom: 0.25rem;
+        }
+
+        .community-stat-label {
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+
+        .community-image {
+            position: relative;
+        }
+
+        .community-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 1rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        .community-tooltip {
+            position: absolute;
+            bottom: -1rem;
+            right: -1rem;
+            background-color: white;
+            border-radius: var(--radius);
+            padding: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+            font-size: 0.875rem;
+            color: var(--gray-600);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .feature-card {
+            background-color: white;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            text-align: center;
+            transition: box-shadow 0.15s ease-in-out;
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-icon {
+            width: 3rem;
+            height: 3rem;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+        }
+
+        .feature-icon.blue {
+            background-color: var(--blue-100);
+            color: var(--blue-600);
+        }
+
+        .feature-icon.green {
+            background-color: var(--green-100);
+            color: var(--green-600);
+        }
+
+        .feature-icon.purple {
+            background-color: #e9d5ff;
+            color: #9333ea;
+        }
+
+        .feature-icon.orange {
+            background-color: var(--orange-100);
+            color: var(--orange-500);
+        }
+
+        .cta-card {
+            background-color: white;
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            max-width: 32rem;
+            margin: 0 auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--background);
+            border-top: 1px solid var(--border);
+            padding: 3rem 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-brand {
+            grid-column: 1 / -1;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo-icon {
+            width: 2rem;
+            height: 2rem;
+            background-color: var(--primary);
+            border-radius: 0.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-foreground);
+        }
+
+        .footer-description {
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-social-link {
+            color: var(--muted-foreground);
+            transition: color 0.15s ease-in-out;
+        }
+
+        .footer-social-link:hover {
+            color: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: var(--muted-foreground);
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color 0.15s ease-in-out;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+            font-size: 0.875rem;
+            color: var(--muted-foreground);
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .footer-bottom-links a {
+            color: var(--muted-foreground);
+            text-decoration: none;
+            transition: color 0.15s ease-in-out;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Wireframe Toggle */
+        .wireframe-toggle {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            z-index: 50;
+        }
+
+        /* Wireframe Styles */
+        .wireframe {
+            background-color: var(--gray-50);
+            min-height: 100vh;
+            padding: 1rem;
+            font-family: monospace;
+            font-size: 0.875rem;
+        }
+
+        .wireframe-container {
+            max-width: 96rem;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .wireframe-section {
+            background-color: white;
+            border: 2px solid var(--gray-400);
+            padding: 1.5rem;
+            position: relative;
+        }
+
+        .wireframe-section::after {
+            content: attr(data-label);
+            position: absolute;
+            bottom: 0.5rem;
+            left: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--gray-600);
+        }
+
+        .wireframe-box {
+            background-color: var(--gray-300);
+            border: 1px solid var(--gray-400);
+            height: 1rem;
+        }
+
+        .wireframe-header {
+            background-color: white;
+            border: 2px solid var(--gray-400);
+            padding: 1rem;
+        }
+
+        .wireframe-hero {
+            background-color: var(--gray-800);
+            border: 2px solid var(--gray-400);
+            padding: 2rem;
+            color: white;
+            height: 24rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        /* Responsive Design */
+        @media (min-width: 640px) {
+            .hero-buttons {
+                flex-direction: row;
+            }
+
+            .community-buttons {
+                flex-direction: row;
+            }
+
+            .cta-buttons {
+                flex-direction: row;
+            }
+
+            .footer-bottom {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .nav {
+                display: flex;
+            }
+
+            .menu-btn {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 6rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.5rem;
+            }
+
+            .grid-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .grid-3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .safety-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .video-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: 2fr 1fr 1fr;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .grid-3 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .grid-4 {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .community-hero {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .video-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .feature-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .footer-content {
+                grid-template-columns: 2fr 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Wireframe Toggle Button -->
+    <div class="wireframe-toggle">
+        <button id="wireframeToggle" class="btn btn-outline">Show Wireframe</button>
+    </div>
+
+    <!-- Main Site Content -->
+    <div id="mainSite">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <div class="logo-icon">🦶</div>
+                        <h1>Bigfoot Trail Guide</h1>
+                    </div>
+                    
+                    <nav class="nav">
+                        <a href="#trails" class="nav-link">
+                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <span>Trails</span>
+                        </a>
+                        <a href="#safety" class="nav-link">
+                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.464 0L4.35 14.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                            </svg>
+                            <span>Safety</span>
+                        </a>
+                        <a href="#sightings" class="nav-link">
+                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <span>Sightings</span>
+                        </a>
+                        <a href="#videos" class="nav-link">
+                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                            <span>Videos</span>
+                        </a>
+                        <a href="#community" class="nav-link">
+                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"></path>
+                            </svg>
+                            <span>Community</span>
+                        </a>
+                    </nav>
+                    
+                    <button class="btn btn-ghost btn-icon menu-btn">
+                        <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Hero Section -->
+            <section class="hero">
+                <img src="https://images.unsplash.com/photo-1633977277467-262212eec84e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxkYXJrJTIwbXlzdGVyaW91cyUyMGZvcmVzdHxlbnwxfHx8fDE3NTk1OTk4NzF8MA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral" alt="Dark mysterious forest" class="hero-bg">
+                <div class="hero-overlay"></div>
+                
+                <div class="hero-content">
+                    <h1 class="hero-title">Bigfoot Trail Guide</h1>
+                    <p class="hero-subtitle">
+                        Explore the wilderness where legends roam. Discover hiking trails, safety tips, 
+                        and documented sightings in North America's most mysterious forests.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#trails" class="btn btn-lg bg-white text-black hover:bg-gray-100">
+                            <svg class="nav-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                            </svg>
+                            Explore Trails
+                        </a>
+                        <a href="#safety" class="btn btn-lg" style="border: 1px solid white; color: white; background: transparent;">
+                            Safety Guidelines
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="hero-arrow animate-bounce">
+                    <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </div>
+            </section>
+
+            <!-- Trails Section -->
+            <section id="trails" class="section">
+                <div class="container">
+                    <h2 class="section-title">Popular Bigfoot Trails</h2>
+                    <p class="section-subtitle">
+                        Explore these documented locations where Sasquatch activity has been reported. 
+                        Each trail offers unique challenges and opportunities for wildlife observation.
+                    </p>
+                    
+                    <div class="grid-3">
+                        <div class="trail-card">
+                            <img src="https://images.unsplash.com/photo-1712110531195-a08b59435919?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb3VudGFpbiUyMGZvcmVzdCUyMHRyYWlsfGVufDF8fHx8MTc1OTU2MzMyNXww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral" alt="Olympic Peninsula Trail" class="trail-image">
+                            <div class="trail-content">
+                                <div class="trail-meta">
+                                    <span class="badge badge-warning">Expert</span>
+                                    <span class="badge badge-secondary">Washington</span>
+                                </div>
+                                <h3 class="trail-title">Olympic Peninsula</h3>
+                                <div class="trail-stats">
+                                    <div class="trail-stat">
+                                        <div class="trail-stat-value">3-5</div>
+                                        <div class="trail-stat-label">Days</div>
+                                    </div>
+                                    <div class="trail-stat">
+                                        <div class="trail-stat-value">47</div>
+                                        <div class="trail-stat-label">Sightings</div>
+                                    </div>
+                                    <div class="trail-stat">
+                                        <div class="trail-stat-value">24mi</div>
+                                        <div class="trail-stat-label">Length</div>
+                                    </div>
+                                </div>
+                                <p>Dense old-growth forests and remote wilderness areas. High activity zone with multiple documented encounters over the past decade.</p>
+                            </div>
+                        </div>
+
+                        <div class="trail-card">
+                            <img src="https://images.unsplash.com/photo-1712110531195-a08b59435919?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb3VudGFpbiUyMGZvcmVzdCUyMHRyYWlsfGVufDF8fHx8MTc1OTU2MzMyNXww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral" alt="Mount Hood Trail" class="trail-image">
+                            <div class="trail-content">
+                                <div class="trail-meta">
+                                    <span class="badge badge-primary">Intermediate</span>
+                                    <span class="badge badge-secondary">Oregon</span>
+                                </div>
+                                <h3 class="trail-title">Mount Hood Region</h3>
+                                <div class="trail-stats">
+                                    <div class="trail-stat">
+                                        <div class="trail-stat-value">2-3</div>
+                                        <div class="trail-stat-label">Days</div>
+                                    </div>
+                                    <div class="trail-stat">
+                                        <div class="trail-stat-value">32</div>
+                                        <div class="trail-stat-label">Sightings</div>
+                                    </div>
+                                    <div class="trail-stat">
+                                        <div class="trail-stat-value">18mi</div>
+                                        <div class="trail-stat-label">Length</div>
+                                    </div>
+                                </div>
+                                <p>Volcanic terrain with dense forests and clear mountain streams. Popular research location with well-documented footprint casts.</p>
+                            </div>
+                        </div>
+
+                        <div class="trail-card">
+                            <img src="https://images.unsplash.com/photo-1712110531195-a08b59435919?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb3VudGFpbiUyMGZvcmVzdCUyMHRyYWlsfGVufDF8fHx8MTc1OTU2MzMyNXww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral" alt="Great Smoky Mountains Trail" class="trail-image">
+                            <div class="trail-content">
+                                <div class="trail-meta">
+                                    <span class="badge badge-success">Beginner</span>
+                                    <span class="badge badge-secondary">North Carolina</span>
+                                </div>
+                                <h3 class="trail-title">Great Smoky Mountains</h3>
+                                <div class="trail-stats">
+                                    <div class="trail-stat">
+                                        <div class="trail-stat-value">1-2</div>
+                                        <div class="trail-stat-label">Days</div>
+                                    </div>
+                                    <div class="trail-stat">
+                                        <div class="trail-stat-value">28</div>
+                                        <div class="trail-stat-label">Sightings</div>
+                                    </div>
+                                    <div class="trail-stat">
+                                        <div class="trail-stat-value">12mi</div>
+                                        <div class="trail-stat-label">Length</div>
+                                    </div>
+                                </div>
+                                <p>Appalachian wilderness with rich biodiversity. Gentle terrain perfect for beginners with consistent activity reports.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Safety Section -->
+            <section id="safety" class="section">
+                <div class="container">
+                    <h2 class="section-title">Wilderness Safety</h2>
+                    <p class="section-subtitle">
+                        Essential guidelines for safe exploration of remote wilderness areas and proper protocol for potential wildlife encounters.
+                    </p>
+
+                    <div class="alert alert-warning">
+                        <div style="display: flex; align-items: flex-start; gap: 0.5rem;">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20" style="margin-top: 0.125rem; flex-shrink: 0;">
+                                <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"></path>
+                            </svg>
+                            <div>
+                                <strong>Important Safety Notice</strong>
+                                <p style="margin-top: 0.25rem;">Always inform others of your planned route and expected return time. Carry emergency communication devices in remote areas without cell coverage.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="safety-grid">
+                        <div class="safety-tip">
+                            <div class="safety-tip-header">
+                                <div class="safety-icon">
+                                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"></path>
+                                    </svg>
+                                </div>
+                                <h4>Communication</h4>
+                            </div>
+                            <p>Bring satellite communicators or emergency beacons for areas without cell service. Share your itinerary with trusted contacts.</p>
+                        </div>
+
+                        <div class="safety-tip">
+                            <div class="safety-tip-header">
+                                <div class="safety-icon">
+                                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M3 6a3 3 0 013-3h10a1 1 0 01.8 1.6L14.25 8l2.55 3.4A1 1 0 0116 13H6a1 1 0 00-1 1v3a1 1 0 11-2 0V6z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                                <h4>First Aid</h4>
+                            </div>
+                            <p>Pack comprehensive first aid supplies and know basic wilderness medicine. Consider wilderness first aid training before remote expeditions.</p>
+                        </div>
+
+                        <div class="safety-tip">
+                            <div class="safety-tip-header">
+                                <div class="safety-icon">
+                                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                                <h4>Navigation</h4>
+                            </div>
+                            <p>Carry multiple navigation tools: GPS devices, compass, and detailed topographic maps. Practice navigation skills before venturing out.</p>
+                        </div>
+
+                        <div class="safety-tip">
+                            <div class="safety-tip-header">
+                                <div class="safety-icon">
+                                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M11 3a1 1 0 10-2 0v1a1 1 0 10-2 0V3a1 1 0 10-2 0v1a1 1 0 10-2 0V3a1 1 0 10-2 0v1a1 1 0 00-1 1v6a1 1 0 001 1v3a1 1 0 001 1h12a1 1 0 001-1v-3a1 1 0 001-1V5a1 1 0 00-1-1V3a1 1 0 10-2 0v1a1 1 0 10-2 0V3a1 1 0 10-2 0v1a1 1 0 10-2 0V3a1 1 0 10-2 0v1a1 1 0 10-2 0V3z"></path>
+                                    </svg>
+                                </div>
+                                <h4>Lighting</h4>
+                            </div>
+                            <p>Bring multiple light sources including headlamps and backup batteries. Red lights help preserve night vision during observations.</p>
+                        </div>
+                    </div>
+
+                    <div class="card" style="padding: 1.5rem;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20" style="color: var(--green-600);">
+                                <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            <h4>Wildlife Encounter Protocol</h4>
+                        </div>
+                        <ul style="list-style: none; padding-left: 0; line-height: 1.8;">
+                            <li style="display: flex; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                <span style="width: 4px; height: 4px; background-color: var(--gray-400); border-radius: 50%; margin-top: 0.75rem; flex-shrink: 0;"></span>
+                                <span>Remain calm and avoid sudden movements if you encounter unknown wildlife</span>
+                            </li>
+                            <li style="display: flex; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                <span style="width: 4px; height: 4px; background-color: var(--gray-400); border-radius: 50%; margin-top: 0.75rem; flex-shrink: 0;"></span>
+                                <span>Do not attempt to approach, chase, or corner any large unknown creatures</span>
+                            </li>
+                            <li style="display: flex; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                <span style="width: 4px; height: 4px; background-color: var(--gray-400); border-radius: 50%; margin-top: 0.75rem; flex-shrink: 0;"></span>
+                                <span>Document sightings with photos/video from a safe distance if possible</span>
+                            </li>
+                            <li style="display: flex; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.5rem;">
+                                <span style="width: 4px; height: 4px; background-color: var(--gray-400); border-radius: 50%; margin-top: 0.75rem; flex-shrink: 0;"></span>
+                                <span>Make yourself appear larger by raising your arms or jacket above your head</span>
+                            </li>
+                            <li style="display: flex; align-items: flex-start; gap: 0.5rem;">
+                                <span style="width: 4px; height: 4px; background-color: var(--gray-400); border-radius: 50%; margin-top: 0.75rem; flex-shrink: 0;"></span>
+                                <span>Back away slowly while facing the creature, then report the encounter to local authorities</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sightings Section -->
+            <section id="sightings" class="section" style="background-color: var(--gray-100);">
+                <div class="container">
+                    <h2 class="section-title">Recent Sightings</h2>
+                    <p class="section-subtitle">
+                        Documented encounters and evidence reports from our community of researchers and wilderness enthusiasts.
+                    </p>
+
+                    <div style="max-width: 64rem; margin: 0 auto;">
+                        <div class="sighting-card">
+                            <div class="sighting-header">
+                                <div class="sighting-info">
+                                    <div class="sighting-icon">
+                                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path>
+                                            <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div style="font-weight: 600;">Visual Sighting</div>
+                                        <div style="font-size: 0.875rem; color: var(--muted-foreground);">Olympic Peninsula, WA</div>
+                                    </div>
+                                </div>
+                                <div class="sighting-badges">
+                                    <span class="badge badge-success">High Credibility</span>
+                                    <span class="badge badge-secondary">3 Witnesses</span>
+                                </div>
+                            </div>
+                            <div style="color: var(--muted-foreground); margin-bottom: 0.5rem;">December 15, 2024 - 6:30 PM</div>
+                            <p>Large bipedal figure observed crossing a clearing approximately 200 yards away. Estimated height 8-9 feet, dark reddish-brown fur, moving with a distinctive gait. Witnesses were experienced hikers who observed the creature for approximately 45 seconds before it disappeared into dense timber. No photos obtained due to low light conditions, but detailed sketches were made immediately following the encounter.</p>
+                        </div>
+
+                        <div class="sighting-card">
+                            <div class="sighting-header">
+                                <div class="sighting-info">
+                                    <div class="sighting-icon">
+                                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM15.657 6.343a1 1 0 011.414 0A9.972 9.972 0 0119 12a9.972 9.972 0 01-1.929 5.657 1 1 0 11-1.414-1.414A7.971 7.971 0 0017 12c0-1.944-.695-3.731-1.843-5.129a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 12a5.984 5.984 0 01-.757 2.829 1 1 0 11-1.415-1.414A3.984 3.984 0 0013 12a3.983 3.983 0 00-.172-1.172 1 1 0 010-1.414z" clip-rule="evenodd"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div style="font-weight: 600;">Audio Recording</div>
+                                        <div style="font-size: 0.875rem; color: var(--muted-foreground);">Mount Hood, OR</div>
+                                    </div>
+                                </div>
+                                <div class="sighting-badges">
+                                    <span class="badge badge-success">High Credibility</span>
+                                    <span class="badge badge-secondary">1 Witness</span>
+                                </div>
+                            </div>
+                            <div style="color: var(--muted-foreground); margin-bottom: 0.5rem;">November 28, 2024 - 11:45 PM</div>
+                            <p>Series of unusual vocalizations recorded during overnight camping expedition. Sounds described as deep, guttural calls with varying pitch patterns, unlike any known wildlife in the region. Recording duration: 4 minutes 23 seconds. Audio analysis shows frequencies consistent with large primate vocalizations. Local wildlife officials consulted but unable to identify the source.</p>
+                        </div>
+
+                        <div class="sighting-card">
+                            <div class="sighting-header">
+                                <div class="sighting-info">
+                                    <div class="sighting-icon">
+                                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div style="font-weight: 600;">Physical Evidence</div>
+                                        <div style="font-size: 0.875rem; color: var(--muted-foreground);">Great Smoky Mountains, NC</div>
+                                    </div>
+                                </div>
+                                <div class="sighting-badges">
+                                    <span class="badge badge-primary">Medium Credibility</span>
+                                    <span class="badge badge-secondary">2 Witnesses</span>
+                                </div>
+                            </div>
+                            <div style="color: var(--muted-foreground); margin-bottom: 0.5rem;">November 12, 2024 - 2:15 PM</div>
+                            <p>Large footprint discovered in muddy creek bed measuring approximately 17 inches in length and 7 inches in width. Clear toe definitions visible with estimated weight impression suggesting 600+ pound creature. Plaster cast successfully made before heavy rainfall. Track photographed with measurement references and GPS coordinates recorded for future investigation.</p>
+                        </div>
+
+                        <div class="sighting-card">
+                            <div class="sighting-header">
+                                <div class="sighting-info">
+                                    <div class="sighting-icon">
+                                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"></path>
+                                            <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"></path>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div style="font-weight: 600;">Visual Sighting</div>
+                                        <div style="font-size: 0.875rem; color: var(--muted-foreground);">Cherokee National Forest, TN</div>
+                                    </div>
+                                </div>
+                                <div class="sighting-badges">
+                                    <span class="badge badge-primary">Medium Credibility</span>
+                                    <span class="badge badge-secondary">1 Witness</span>
+                                </div>
+                            </div>
+                            <div style="color: var(--muted-foreground); margin-bottom: 0.5rem;">October 31, 2024 - 7:00 AM</div>
+                            <p>Brief sighting of large, hair-covered figure moving through dense undergrowth approximately 150 feet from trail. Witness reported creature appeared to be foraging and showed no awareness of human presence. Estimated height 7-8 feet with broad shoulders and long arms. Sighting lasted approximately 15 seconds before creature moved deeper into forest.</p>
+                        </div>
+                    </div>
+
+                    <div class="text-center" style="margin-top: 2rem;">
+                        <p style="color: var(--muted-foreground);">
+                            Have you witnessed something unexplained? Report your sighting to research@bigfoottrails.com
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Videos Section -->
+            <section id="videos" class="section videos-section">
+                <div class="container">
+                    <h2 class="section-title" style="color: white;">Expedition Videos</h2>
+                    <p class="section-subtitle" style="color: rgba(255, 255, 255, 0.8);">
+                        Exclusive footage from recent expeditions, expert analysis, and educational content about Sasquatch research.
+                    </p>
+
+                    <div class="video-grid">
+                        <div class="video-card">
+                            <div class="video-thumbnail">
+                                <div class="video-play-btn">
+                                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                                <div class="video-duration">12:45</div>
+                            </div>
+                            <div class="video-content">
+                                <h4 class="video-title">Olympic Peninsula Expedition - Day 3</h4>
+                                <div class="video-meta">
+                                    <span>45K views</span>
+                                    <span>2 weeks ago</span>
+                                </div>
+                                <p style="color: var(--gray-400); font-size: 0.875rem;">Deep forest exploration reveals mysterious tree breaks and unusual footprints in remote wilderness area.</p>
+                            </div>
+                        </div>
+
+                        <div class="video-card">
+                            <div class="video-thumbnail">
+                                <div class="video-play-btn">
+                                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                                <div class="video-duration">8:32</div>
+                            </div>
+                            <div class="video-content">
+                                <h4 class="video-title">Audio Analysis: Mount Hood Recordings</h4>
+                                <div class="video-meta">
+                                    <span>28K views</span>
+                                    <span>1 month ago</span>
+                                </div>
+                                <p style="color: var(--gray-400); font-size: 0.875rem;">Expert acoustic analysis of unusual vocalizations captured during overnight research expedition.</p>
+                            </div>
+                        </div>
+
+                        <div class="video-card">
+                            <div class="video-thumbnail">
+                                <div class="video-play-btn">
+                                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                                <div class="video-duration">15:20</div>
+                            </div>
+                            <div class="video-content">
+                                <h4 class="video-title">Wilderness Safety Training</h4>
+                                <div class="video-meta">
+                                    <span>67K views</span>
+                                    <span>2 months ago</span>
+                                </div>
+                                <p style="color: var(--gray-400); font-size: 0.875rem;">Essential safety protocols for researchers venturing into remote Sasquatch habitat areas.</p>
+                            </div>
+                        </div>
+
+                        <div class="video-card">
+                            <div class="video-thumbnail">
+                                <div class="video-play-btn">
+                                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                                <div class="video-duration">22:15</div>
+                            </div>
+                            <div class="video-content">
+                                <h4 class="video-title">Footprint Cast Analysis</h4>
+                                <div class="video-meta">
+                                    <span>91K views</span>
+                                    <span>3 months ago</span>
+                                </div>
+                                <p style="color: var(--gray-400); font-size: 0.875rem;">Detailed examination of plaster casts from recent discoveries in the Great Smoky Mountains.</p>
+                            </div>
+                        </div>
+
+                        <div class="video-card">
+                            <div class="video-thumbnail">
+                                <div class="video-play-btn">
+                                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                                <div class="video-duration">18:44</div>
+                            </div>
+                            <div class="video-content">
+                                <h4 class="video-title">Cherokee Forest Night Investigation</h4>
+                                <div class="video-meta">
+                                    <span>38K views</span>
+                                    <span>1 month ago</span>
+                                </div>
+                                <p style="color: var(--gray-400); font-size: 0.875rem;">Thermal imaging and night vision footage from Tennessee expedition reveals interesting anomalies.</p>
+                            </div>
+                        </div>
+
+                        <div class="video-card">
+                            <div class="video-thumbnail">
+                                <div class="video-play-btn">
+                                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path>
+                                    </svg>
+                                </div>
+                                <div class="video-duration">9:56</div>
+                            </div>
+                            <div class="video-content">
+                                <h4 class="video-title">Equipment Guide for Researchers</h4>
+                                <div class="video-meta">
+                                    <span>52K views</span>
+                                    <span>4 months ago</span>
+                                </div>
+                                <p style="color: var(--gray-400); font-size: 0.875rem;">Comprehensive overview of essential gear for Sasquatch research expeditions and documentation.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center" style="margin-top: 3rem;">
+                        <p style="color: rgba(255, 255, 255, 0.8);">
+                            Subscribe to our channel for weekly expedition updates and research findings
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Community Section -->
+            <section id="community" class="section community-section">
+                <div class="container">
+                    <div class="community-hero">
+                        <div class="community-content">
+                            <h2 style="font-size: 2.25rem; margin-bottom: 1rem; color: var(--gray-900);">
+                                Join the Bigfoot Trail Community
+                            </h2>
+                            <p style="font-size: 1.125rem; color: var(--gray-600); margin-bottom: 1.5rem;">
+                                Connect with fellow adventurers, share your experiences, and be part of the growing community of Sasquatch researchers and wilderness enthusiasts.
+                            </p>
+                            
+                            <div class="community-buttons">
+                                <a href="#" class="btn btn-lg" style="background-color: var(--green-600); color: white;">
+                                    Join Our Community
+                                </a>
+                                <a href="#" class="btn btn-outline btn-lg">
+                                    Share Your Story
+                                </a>
+                            </div>
+
+                            <div class="community-stats">
+                                <div class="community-stat">
+                                    <div class="community-stat-value">2,400+</div>
+                                    <div class="community-stat-label">Active Members</div>
+                                </div>
+                                <div class="community-stat">
+                                    <div class="community-stat-value">150+</div>
+                                    <div class="community-stat-label">Trail Reports</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="community-image">
+                            <img src="https://images.unsplash.com/photo-1728674937425-a9281361b157?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxmb3Jlc3QlMjBhZHZlbnR1cmUlMjBjb21tdW5pdHl8ZW58MXx8fHwxNzU5NjEzOTQyfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral" alt="Forest adventure community">
+                            <div class="community-tooltip">
+                                Ready for your next adventure?
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon blue">
+                                <svg width="24" height="24" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"></path>
+                                </svg>
+                            </div>
+                            <h3 style="margin-bottom: 0.5rem; color: var(--gray-900);">Trail Groups</h3>
+                            <p style="font-size: 0.875rem; color: var(--gray-600);">
+                                Join organized expeditions and group hikes to popular Bigfoot locations
+                            </p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon green">
+                                <svg width="24" height="24" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M4 5a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2h-1.586a1 1 0 01-.707-.293l-1.121-1.121A2 2 0 0011.172 3H8.828a2 2 0 00-1.414.586L6.293 4.707A1 1 0 015.586 5H4zm6 9a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <h3 style="margin-bottom: 0.5rem; color: var(--gray-900);">Photo Sharing</h3>
+                            <p style="font-size: 0.875rem; color: var(--gray-600);">
+                                Share your trail photos, evidence, and wildlife encounters with the community
+                            </p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon purple">
+                                <svg width="24" height="24" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"></path>
+                                </svg>
+                            </div>
+                            <h3 style="margin-bottom: 0.5rem; color: var(--gray-900);">Trail Reports</h3>
+                            <p style="font-size: 0.875rem; color: var(--gray-600);">
+                                Get real-time updates on trail conditions and recent sighting activity
+                            </p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon orange">
+                                <svg width="24" height="24" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path>
+                                </svg>
+                            </div>
+                            <h3 style="margin-bottom: 0.5rem; color: var(--gray-900);">Achievements</h3>
+                            <p style="font-size: 0.875rem; color: var(--gray-600);">
+                                Earn badges for completing trails and contributing to the research community
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="cta-card">
+                        <h3 style="font-size: 1.5rem; margin-bottom: 1rem; color: var(--gray-900);">Ready to Start Your Adventure?</h3>
+                        <p style="color: var(--gray-600); margin-bottom: 1.5rem;">
+                            Whether you're a seasoned researcher or curious beginner, our community welcomes all who respect the wilderness and approach the mystery with an open mind.
+                        </p>
+                        <div class="cta-buttons">
+                            <a href="#" class="btn" style="background-color: var(--green-600); color: white;">
+                                Create Free Account
+                            </a>
+                            <a href="#" class="btn btn-outline">
+                                Browse Public Content
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-brand">
+                        <div class="footer-logo">
+                            <div class="footer-logo-icon">🦶</div>
+                            <h3>Bigfoot Trail Guide</h3>
+                        </div>
+                        <p class="footer-description">
+                            Your comprehensive resource for exploring wilderness areas with documented Bigfoot activity. 
+                            Promoting safe and respectful wildlife observation in North America's most remote forests.
+                        </p>
+                        <div class="footer-social">
+                            <a href="#" class="footer-social-link">
+                                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="footer-social-link">
+                                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="footer-social-link">
+                                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.118.112.221.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001.012.001z."/>
+                                </svg>
+                            </a>
+                            <a href="#" class="footer-social-link">
+                                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <ul class="footer-links">
+                            <li><h4>Quick Links</h4></li>
+                            <li><a href="#trails">Trail Maps</a></li>
+                            <li><a href="#safety">Safety Guidelines</a></li>
+                            <li><a href="#sightings">Recent Sightings</a></li>
+                            <li><a href="#">Research</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <ul class="footer-links">
+                            <li><h4>Resources</h4></li>
+                            <li><a href="#">Equipment Guide</a></li>
+                            <li><a href="#">Weather Conditions</a></li>
+                            <li><a href="#">Local Guides</a></li>
+                            <li><a href="#">Contact Us</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="footer-bottom">
+                    <p>&copy; 2025 Bigfoot Trail Guide. All rights reserved.</p>
+                    <div class="footer-bottom-links">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Disclaimer</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Wireframe Content -->
+    <div id="wireframe" class="wireframe hidden">
+        <div class="wireframe-container">
+            <!-- Header Wireframe -->
+            <div class="wireframe-section" data-label="HEADER COMPONENT">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <div style="width: 2rem; height: 2rem; background-color: var(--gray-300); border: 1px solid var(--gray-400);"></div>
+                        <div style="background-color: var(--gray-300); height: 1rem; width: 8rem; border: 1px solid var(--gray-400);"></div>
+                    </div>
+                    <div style="display: none; gap: 1rem;" class="nav">
+                        <div style="background-color: var(--gray-200); height: 1rem; width: 4rem; border: 1px solid var(--gray-400);"></div>
+                        <div style="background-color: var(--gray-200); height: 1rem; width: 4rem; border: 1px solid var(--gray-400);"></div>
+                        <div style="background-color: var(--gray-200); height: 1rem; width: 5rem; border: 1px solid var(--gray-400);"></div>
+                    </div>
+                    <div style="width: 1.5rem; height: 1.5rem; background-color: var(--gray-300); border: 1px solid var(--gray-400); display: block;" class="menu-btn"></div>
+                </div>
+            </div>
+
+            <!-- Hero Section Wireframe -->
+            <div class="wireframe-hero" data-label="HERO SECTION - Full Height with Background Image">
+                <div style="text-align: center; color: white;">
+                    <div style="background-color: var(--gray-600); height: 3rem; width: 20rem; margin: 0 auto 1.5rem; border: 1px solid var(--gray-500);"></div>
+                    <div style="background-color: var(--gray-600); height: 1.5rem; width: 24rem; margin: 0 auto 1rem; border: 1px solid var(--gray-500);"></div>
+                    <div style="background-color: var(--gray-600); height: 1.5rem; width: 18rem; margin: 0 auto 2rem; border: 1px solid var(--gray-500);"></div>
+                    <div style="display: flex; justify-content: center; gap: 1rem;">
+                        <div style="background-color: white; height: 2.5rem; width: 8rem; border: 1px solid var(--gray-400);"></div>
+                        <div style="background-color: transparent; border: 2px solid white; height: 2.5rem; width: 8rem;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trails Section Wireframe -->
+            <div class="wireframe-section" data-label="TRAILS SECTION - Card Grid Layout" style="background-color: var(--gray-100);">
+                <div style="text-center; margin-bottom: 1.5rem;">
+                    <div style="background-color: var(--gray-400); height: 2rem; width: 16rem; margin: 0 auto 0.5rem; border: 1px solid var(--gray-500);"></div>
+                    <div style="background-color: var(--gray-300); height: 1rem; width: 24rem; margin: 0 auto; border: 1px solid var(--gray-400);"></div>
+                </div>
+                
+                <div class="grid-3">
+                    <div style="border: 2px solid var(--gray-400); background-color: white;">
+                        <div style="height: 8rem; background-color: var(--gray-300); border-bottom: 2px solid var(--gray-400); position: relative;">
+                            <div style="position: absolute; top: 0.5rem; right: 0.5rem; background-color: var(--gray-500); height: 1rem; width: 4rem; border: 1px solid var(--gray-600);"></div>
+                        </div>
+                        <div style="padding: 1rem;">
+                            <div style="background-color: var(--gray-400); height: 1rem; width: 8rem; margin-bottom: 0.5rem; border: 1px solid var(--gray-500);"></div>
+                            <div style="background-color: var(--gray-300); height: 0.75rem; width: 6rem; margin-bottom: 0.5rem; border: 1px solid var(--gray-400);"></div>
+                            <div style="background-color: var(--gray-200); height: 0.75rem; width: 100%; margin-bottom: 0.25rem; border: 1px solid var(--gray-300);"></div>
+                            <div style="background-color: var(--gray-200); height: 0.75rem; width: 80%; border: 1px solid var(--gray-300);"></div>
+                        </div>
+                    </div>
+                    <div style="border: 2px solid var(--gray-400); background-color: white;">
+                        <div style="height: 8rem; background-color: var(--gray-300); border-bottom: 2px solid var(--gray-400); position: relative;">
+                            <div style="position: absolute; top: 0.5rem; right: 0.5rem; background-color: var(--gray-500); height: 1rem; width: 4rem; border: 1px solid var(--gray-600);"></div>
+                        </div>
+                        <div style="padding: 1rem;">
+                            <div style="background-color: var(--gray-400); height: 1rem; width: 8rem; margin-bottom: 0.5rem; border: 1px solid var(--gray-500);"></div>
+                            <div style="background-color: var(--gray-300); height: 0.75rem; width: 6rem; margin-bottom: 0.5rem; border: 1px solid var(--gray-400);"></div>
+                            <div style="background-color: var(--gray-200); height: 0.75rem; width: 100%; margin-bottom: 0.25rem; border: 1px solid var(--gray-300);"></div>
+                            <div style="background-color: var(--gray-200); height: 0.75rem; width: 80%; border: 1px solid var(--gray-300);"></div>
+                        </div>
+                    </div>
+                    <div style="border: 2px solid var(--gray-400); background-color: white;">
+                        <div style="height: 8rem; background-color: var(--gray-300); border-bottom: 2px solid var(--gray-400); position: relative;">
+                            <div style="position: absolute; top: 0.5rem; right: 0.5rem; background-color: var(--gray-500); height: 1rem; width: 4rem; border: 1px solid var(--gray-600);"></div>
+                        </div>
+                        <div style="padding: 1rem;">
+                            <div style="background-color: var(--gray-400); height: 1rem; width: 8rem; margin-bottom: 0.5rem; border: 1px solid var(--gray-500);"></div>
+                            <div style="background-color: var(--gray-300); height: 0.75rem; width: 6rem; margin-bottom: 0.5rem; border: 1px solid var(--gray-400);"></div>
+                            <div style="background-color: var(--gray-200); height: 0.75rem; width: 100%; margin-bottom: 0.25rem; border: 1px solid var(--gray-300);"></div>
+                            <div style="background-color: var(--gray-200); height: 0.75rem; width: 80%; border: 1px solid var(--gray-300);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Safety Section Wireframe -->
+            <div class="wireframe-section" data-label="SAFETY SECTION - Alert + Grid + Protocol">
+                <div style="text-center; margin-bottom: 1.5rem;">
+                    <div style="background-color: var(--gray-400); height: 2rem; width: 12rem; margin: 0 auto 0.5rem; border: 1px solid var(--gray-500);"></div>
+                    <div style="background-color: var(--gray-300); height: 1rem; width: 20rem; margin: 0 auto; border: 1px solid var(--gray-400);"></div>
+                </div>
+
+                <!-- Alert Box -->
+                <div style="background-color: var(--orange-100); border: 2px solid var(--orange-400); padding: 1rem; margin-bottom: 1.5rem;">
+                    <div style="display: flex; align-items: flex-start; gap: 0.5rem;">
+                        <div style="width: 1rem; height: 1rem; background-color: var(--orange-400); border: 1px solid var(--orange-500); margin-top: 0.125rem;"></div>
+                        <div style="flex: 1;">
+                            <div style="background-color: var(--orange-400); height: 1rem; width: 10rem; margin-bottom: 0.25rem; border: 1px solid var(--orange-500);"></div>
+                            <div style="background-color: var(--orange-300); height: 0.75rem; width: 100%; margin-bottom: 0.25rem; border: 1px solid var(--orange-400);"></div>
+                            <div style="background-color: var(--orange-300); height: 0.75rem; width: 75%; border: 1px solid var(--orange-400);"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Safety Tips Grid -->
+                <div class="safety-grid">
+                    <div style="border: 2px solid var(--gray-400); padding: 1rem; background-color: white;">
+                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                            <div style="width: 2rem; height: 2rem; background-color: var(--blue-200); border: 1px solid var(--blue-400);"></div>
+                            <div style="background-color: var(--gray-400); height: 1rem; width: 6rem; border: 1px solid var(--gray-500);"></div>
+                        </div>
+                        <div style="background-color: var(--gray-300); height: 0.75rem; width: 100%; margin-bottom: 0.25rem; border: 1px solid var(--gray-400);"></div>
+                        <div style="background-color: var(--gray-300); height: 0.75rem; width: 80%; border: 1px solid var(--gray-400);"></div>
+                    </div>
+                    <div style="border: 2px solid var(--gray-400); padding: 1rem; background-color: white;">
+                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                            <div style="width: 2rem; height: 2rem; background-color: var(--blue-200); border: 1px solid var(--blue-400);"></div>
+                            <div style="background-color: var(--gray-400); height: 1rem; width: 6rem; border: 1px solid var(--gray-500);"></div>
+                        </div>
+                        <div style="background-color: var(--gray-300); height: 0.75rem; width: 100%; margin-bottom: 0.25rem; border: 1px solid var(--gray-400);"></div>
+                        <div style="background-color: var(--gray-300); height: 0.75rem; width: 80%; border: 1px solid var(--gray-400);"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wireframe Legend -->
+            <div style="background-color: white; border: 2px solid var(--gray-400); padding: 1rem;">
+                <h3 style="margin-bottom: 0.5rem; font-weight: bold;">WIREFRAME LEGEND</h3>
+                <div class="grid-2" style="gap: 1rem; font-size: 0.75rem;">
+                    <div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                            <div style="width: 1rem; height: 1rem; background-color: var(--gray-400); border: 1px solid var(--gray-500);"></div>
+                            <span>Primary Text/Headers</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                            <div style="width: 1rem; height: 1rem; background-color: var(--gray-300); border: 1px solid var(--gray-400);"></div>
+                            <span>Secondary Text/Content</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <div style="width: 1rem; height: 1rem; background-color: var(--gray-200); border: 1px solid var(--gray-300);"></div>
+                            <span>Body Text/Descriptions</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                            <div style="width: 1rem; height: 1rem; background-color: var(--blue-200); border: 1px solid var(--blue-400);"></div>
+                            <span>Icons/Interactive Elements</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+                            <div style="width: 1rem; height: 1rem; background-color: var(--orange-200); border: 1px solid var(--orange-400);"></div>
+                            <span>Alert/Warning Components</span>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <div style="width: 1rem; height: 1rem; background-color: #ef4444; border: 1px solid #dc2626;"></div>
+                            <span>Video Play Buttons</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Wireframe Toggle Functionality
+        const wireframeToggle = document.getElementById('wireframeToggle');
+        const mainSite = document.getElementById('mainSite');
+        const wireframe = document.getElementById('wireframe');
+        let showingWireframe = false;
+
+        wireframeToggle.addEventListener('click', function() {
+            if (showingWireframe) {
+                // Show main site
+                mainSite.classList.remove('hidden');
+                wireframe.classList.add('hidden');
+                wireframeToggle.textContent = 'Show Wireframe';
+                showingWireframe = false;
+            } else {
+                // Show wireframe
+                mainSite.classList.add('hidden');
+                wireframe.classList.remove('hidden');
+                wireframeToggle.textContent = 'Show Live Site';
+                showingWireframe = true;
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Video play button functionality
+        document.querySelectorAll('.video-play-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                alert('This would open a YouTube video in a real implementation');
+            });
+        });
+
+        // Mobile menu toggle (basic implementation)
+        document.querySelector('.menu-btn').addEventListener('click', function() {
+            alert('Mobile menu would open here in a full implementation');
+        });
+    </script>
+</body>
+</html>
